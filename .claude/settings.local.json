@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open /Users/dalila/Desktop/LAVORO/the-routine-podcast/index.html)",
+      "WebSearch"
+    ]
+  }
+}
