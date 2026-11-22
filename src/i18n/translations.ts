@@ -11,6 +11,7 @@ export const translations = {
     nav_guests: 'Invités',
     nav_about: 'À propos',
     nav_contact: 'Contact',
+    nav_coaching: 'Coaching',
     nav_listenNow: 'Écouter',
 
     hero_eyebrow: 'LE PODCAST POUR PROGRESSER CHAQUE JOUR',
@@ -64,6 +65,7 @@ export const translations = {
     nav_guests: 'Guests',
     nav_about: 'About',
     nav_contact: 'Contact',
+    nav_coaching: 'Coaching',
     nav_listenNow: 'Listen now',
 
     hero_eyebrow: 'THE PODCAST TO IMPROVE EVERY DAY',
@@ -117,6 +119,7 @@ export const translations = {
     nav_guests: 'Ospiti',
     nav_about: 'Chi siamo',
     nav_contact: 'Contatti',
+    nav_coaching: 'Coaching',
     nav_listenNow: 'Ascolta ora',
 
     hero_eyebrow: 'IL PODCAST PER MIGLIORARE OGNI GIORNO',
@@ -170,6 +173,7 @@ export const translations = {
     nav_guests: 'Invitados',
     nav_about: 'Nosotros',
     nav_contact: 'Contacto',
+    nav_coaching: 'Coaching',
     nav_listenNow: 'Escuchar ahora',
 
     hero_eyebrow: 'EL PODCAST PARA MEJORAR CADA DÍA',

@@ -2,6 +2,7 @@
 
 import { Instagram, Youtube } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { COACHING_URL } from '@/lib/site';
 import { SpotifyIcon, TikTokIcon } from './BrandIcons';
 
 const YOUTUBE_URL = 'https://www.youtube.com/@TheRoutinePodcast';
@@ -43,10 +44,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 border-t border-line pt-6">
+        <div className="mt-6 flex flex-col-reverse items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-grey-400">
             &copy; {new Date().getFullYear()} The Routine. {t('footer_rights')}
           </p>
+          <nav className="text-sm text-grey-600">
+            <a href={COACHING_URL} className="transition-colors duration-200 hover:text-grey-950">
+              {t('nav_coaching')}
+            </a>
+          </nav>
         </div>
       </div>
     </footer>

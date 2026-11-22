@@ -1,7 +1,8 @@
-// No custom domain yet: use the Netlify-provided URL at build time, and
-// switch to the real domain by setting NEXT_PUBLIC_SITE_URL.
+// Public address of this podcast site (metadata, canonical URL, sitemap,
+// robots, structured data). Override with NEXT_PUBLIC_SITE_URL if needed.
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  process.env.URL ||
-  'http://localhost:3000'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://podcast.theroutineofficial.com'
 ).replace(/\/$/, '');
+
+// The coaching site lives on the root domain.
+export const COACHING_URL = 'https://theroutineofficial.com';

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { COACHING_URL } from '@/lib/site';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
 const YOUTUBE_URL = 'https://www.youtube.com/@TheRoutinePodcast';
@@ -13,7 +14,8 @@ const NAV_ITEMS = [
   { key: 'nav_episodes', href: '#episodes' },
   { key: 'nav_guests', href: '#guests' },
   { key: 'nav_about', href: '#mission' },
-  { key: 'nav_contact', href: '#footer' }
+  { key: 'nav_contact', href: '#footer' },
+  { key: 'nav_coaching', href: COACHING_URL }
 ] as const;
 
 export function Navbar() {
