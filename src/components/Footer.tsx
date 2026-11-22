@@ -18,14 +18,14 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer id="footer" className="border-t border-line py-10">
+    <footer id="footer" className="border-t border-line py-10 text-ink">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-center">
           <div>
-            <p className="font-display text-xl uppercase tracking-wide text-grey-950">
-              THE <span className="text-red">ROUTINE</span>
+            <p className="font-display text-3xl uppercase tracking-wide text-ink">
+              THE <span className="text-ruby">ROUTINE</span>
             </p>
-            <p className="mt-2 text-sm text-grey-400">{t('footer_tagline')}</p>
+            <p className="mt-3 font-serif text-xl italic text-muted">{t('footer_tagline')}</p>
           </div>
 
           <div className="flex items-center gap-3">
@@ -36,7 +36,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-grey-950 transition-all duration-300 hover:-translate-y-0.5 hover:border-red hover:text-red"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ruby hover:bg-ruby hover:text-paper"
               >
                 <Icon className="h-[18px] w-[18px]" />
               </a>
@@ -44,12 +44,12 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col-reverse items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
-          <p className="text-xs text-grey-400">
+        <div className="mt-10 flex flex-col-reverse items-start justify-between gap-4 border-t border-line pt-6 sm:flex-row sm:items-center">
+          <p className="text-xs text-muted">
             &copy; {new Date().getFullYear()} The Routine. {t('footer_rights')}
           </p>
-          <nav className="text-sm text-grey-600">
-            <a href={COACHING_URL} className="transition-colors duration-200 hover:text-grey-950">
+          <nav className="text-sm font-medium text-muted">
+            <a href={COACHING_URL} className="transition-colors duration-200 hover:text-ruby">
               {t('nav_coaching')}
             </a>
           </nav>

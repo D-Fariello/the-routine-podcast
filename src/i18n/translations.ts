@@ -27,6 +27,9 @@ export const translations = {
 
     episodes_kicker: 'Épisodes',
     episodes_title: 'Tous les épisodes',
+    episodes_latest: 'Derniers épisodes',
+    episodes_viewAll: 'Voir tous',
+    episodes_watch: 'Voir l\'épisode',
     episodes_loadMore: 'Voir plus',
     episodes_loadLess: 'Voir moins',
     episodes_allLoaded: 'Tous les épisodes sont affichés',
@@ -81,6 +84,9 @@ export const translations = {
 
     episodes_kicker: 'Episodes',
     episodes_title: 'All episodes',
+    episodes_latest: 'Latest episodes',
+    episodes_viewAll: 'View all',
+    episodes_watch: 'Watch episode',
     episodes_loadMore: 'Load more',
     episodes_loadLess: 'Show less',
     episodes_allLoaded: 'All episodes loaded',
@@ -135,6 +141,9 @@ export const translations = {
 
     episodes_kicker: 'Episodi',
     episodes_title: 'Tutti gli episodi',
+    episodes_latest: 'Ultimi episodi',
+    episodes_viewAll: 'Vedi tutti',
+    episodes_watch: 'Guarda l\'episodio',
     episodes_loadMore: 'Carica altri',
     episodes_loadLess: 'Mostra meno',
     episodes_allLoaded: 'Tutti gli episodi sono stati caricati',
@@ -189,6 +198,9 @@ export const translations = {
 
     episodes_kicker: 'Episodios',
     episodes_title: 'Todos los episodios',
+    episodes_latest: 'Últimos episodios',
+    episodes_viewAll: 'Ver todos',
+    episodes_watch: 'Ver el episodio',
     episodes_loadMore: 'Cargar más',
     episodes_loadLess: 'Ver menos',
     episodes_allLoaded: 'Se han cargado todos los episodios',

@@ -23,10 +23,10 @@ export function LanguageSwitcher({ dark = false }: { dark?: boolean }) {
             className={[
               'rounded px-1.5 py-1 uppercase transition-colors duration-200',
               active
-                ? 'text-red'
+                ? 'text-ruby'
                 : dark
-                  ? 'text-grey-600 hover:text-grey-950'
-                  : 'text-grey-400 hover:text-grey-950'
+                  ? 'text-muted hover:text-ink'
+                  : 'text-muted hover:text-ink'
             ].join(' ')}
           >
             {code}

@@ -1,21 +1,8 @@
 import type { Metadata } from 'next';
-import { Anton, Inter } from 'next/font/google';
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { SITE_URL } from '@/lib/site';
+import { fontVariables } from './fonts';
 import './globals.css';
-
-const display = Anton({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-display',
-  display: 'swap'
-});
-
-const sans = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap'
-});
 
 const TITLE = 'The Routine : Discipline. Focus. Routine.';
 const DESCRIPTION =
@@ -56,8 +43,8 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${display.variable} ${sans.variable}`}>
-      <body className="bg-ivory font-sans text-grey-950 antialiased">
+    <html lang="fr" className={fontVariables}>
+      <body className="bg-paper font-sans text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

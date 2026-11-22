@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { Reveal } from './Reveal';
 import { GuestCard } from './GuestCard';
+import { AccentLast } from './Accent';
 import { GUESTS } from '@/lib/guests';
 
 const INITIAL_COUNT = 4;
@@ -26,21 +27,21 @@ export function GuestsSection() {
   };
 
   return (
-    <section id="guests" className="relative border-t border-line bg-ivory-100 py-14 lg:py-20">
+    <section id="guests" className="relative border-t border-line py-12 lg:py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
-          <p className="kicker mb-4">{t('guests_kicker')}</p>
+          <p className="kicker mb-5">{t('guests_kicker')}</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="mb-3 max-w-3xl font-display text-4xl uppercase leading-tight text-grey-950 sm:text-5xl">
-            {t('guests_title')}
+          <h2 className="mb-5 max-w-4xl font-display text-5xl uppercase leading-[0.95] text-ink sm:text-6xl">
+            <AccentLast text={t('guests_title')} />
           </h2>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="mb-10 max-w-xl text-grey-600">{t('guests_subtitle')}</p>
+          <p className="mb-8 max-w-xl text-base leading-relaxed text-muted lg:text-lg">{t('guests_subtitle')}</p>
         </Reveal>
 
-        {GUESTS.length === 0 && <p className="text-grey-600">{t('guests_empty')}</p>}
+        {GUESTS.length === 0 && <p className="text-muted">{t('guests_empty')}</p>}
 
         {GUESTS.length > 0 && (
           <>
@@ -64,7 +65,7 @@ export function GuestsSection() {
                 <button
                   type="button"
                   onClick={handleToggle}
-                  className="rounded-full border border-line bg-white px-8 py-4 text-sm font-semibold uppercase tracking-wide text-grey-950 transition-all duration-300 hover:border-red hover:text-red"
+                  className="btn btn-secondary"
                 >
                   {expanded ? t('guests_loadLess') : t('guests_loadMore')}
                 </button>

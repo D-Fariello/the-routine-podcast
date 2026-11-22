@@ -5,6 +5,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { Reveal } from './Reveal';
 import { EpisodeCard } from './EpisodeCard';
+import { ArrowRight } from 'lucide-react';
+
+const YOUTUBE_URL = 'https://www.youtube.com/@TheRoutinePodcast';
 import type { Episode } from '@/lib/types';
 
 const INITIAL_COUNT = 3;
@@ -49,30 +52,46 @@ export function EpisodesSection() {
   };
 
   return (
-    <section id="episodes" className="relative py-14 lg:py-20">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section id="episodes" className="relative py-12 lg:py-16">
+      {/* Ruby band behind the header and the top half of the cards */}
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[25rem] bg-ruby lg:h-[24rem]" />
+      <div className="relative mx-auto max-w-7xl px-6 text-paper lg:px-10">
         <Reveal>
-          <p className="kicker mb-4">{t('episodes_kicker')}</p>
+          <p className="kicker kicker-on-ruby mb-5">{t('episodes_kicker')}</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="mb-10 font-display text-4xl uppercase leading-tight text-grey-950 sm:text-5xl lg:text-6xl">
-            {t('episodes_title')}
-          </h2>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-paper/30 pb-6">
+            <h2 className="font-display text-5xl uppercase leading-[0.95] text-paper sm:text-6xl lg:text-7xl">
+              {t('episodes_latest')}
+            </h2>
+            <a
+              href={YOUTUBE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 border-b border-paper pb-1 text-sm font-semibold uppercase tracking-[0.15em] text-paper"
+            >
+              {t('episodes_viewAll')}
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </a>
+          </div>
         </Reveal>
 
         {status === 'loading' && (
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="aspect-[4/5] animate-pulse rounded-2xl border border-line bg-ivory-50" />
+              <div key={i} className="overflow-hidden rounded-xl bg-paper">
+                <div className="aspect-video animate-pulse bg-line" />
+                <div className="h-56" />
+              </div>
             ))}
           </div>
         )}
 
-        {status === 'error' && <p className="text-grey-600">{t('episodes_error')}</p>}
+        {status === 'error' && <p className="text-paper">{t('episodes_error')}</p>}
 
         {status === 'ready' && (
           <>
-            <motion.div layout className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <motion.div layout className="grid grid-cols-1 gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence initial={false}>
                 {visible.map((episode, i) => (
                   <motion.div
@@ -92,7 +111,7 @@ export function EpisodesSection() {
                 <button
                   type="button"
                   onClick={handleToggle}
-                  className="rounded-full border border-line bg-white px-8 py-4 text-sm font-semibold uppercase tracking-wide text-grey-950 transition-all duration-300 hover:border-red hover:text-red"
+                  className="btn btn-secondary"
                 >
                   {expanded ? t('episodes_loadLess') : t('episodes_loadMore')}
                 </button>

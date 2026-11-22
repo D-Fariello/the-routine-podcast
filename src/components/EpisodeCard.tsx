@@ -4,67 +4,80 @@ import Image from 'next/image';
 import { ArrowRight, Play } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { formatDate, formatDuration } from '@/lib/format';
+import { episodeMeta } from '@/lib/episodeMeta';
 import { Reveal } from './Reveal';
+import { SpotifyIcon } from './BrandIcons';
 import type { Episode } from '@/lib/types';
+
+const SPOTIFY_URL = 'https://open.spotify.com/show/6QOM8tcviz4zyqITwOarqo?si=vq6QR8ThSfO99EXFe8tlaA';
 
 export function EpisodeCard({ episode, delay = 0 }: { episode: Episode; delay?: number }) {
   const { t, lang } = useLanguage();
   const duration = formatDuration(episode.durationSeconds);
+  const { title, guest } = episodeMeta(episode);
 
   return (
     <Reveal delay={delay} y={32} className="h-full">
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-ivory-50 shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:border-red/40 hover:shadow-[0_30px_60px_-20px_rgba(225,6,0,0.18)]">
+      <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-paper shadow-card transition-all duration-500 hover:-translate-y-1 hover:shadow-card-hover">
+        {/* Original episode photo */}
         <a
           href={episode.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative block aspect-video overflow-hidden bg-ivory-100"
           aria-label={episode.title}
+          className="relative block aspect-video overflow-hidden bg-line"
         >
           <Image
             src={episode.thumbnail}
-            alt={episode.title}
+            alt=""
             fill
-            sizes="(min-width: 1024px) 33vw, 100vw"
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent opacity-60 transition-opacity duration-500 group-hover:opacity-90" />
-
           {duration && (
-            <span className="absolute bottom-4 right-4 rounded-full bg-black/70 px-2.5 py-1 text-xs font-medium tabular-nums text-white backdrop-blur-sm">
+            <span className="absolute bottom-3 right-3 rounded-full bg-ink/80 px-2.5 py-1 text-xs font-medium tabular-nums text-paper">
               {duration}
             </span>
           )}
-
           <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-red text-white shadow-lg shadow-red/40 transition-transform duration-300 group-hover:scale-105">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ruby text-paper shadow-lg">
               <Play className="ml-0.5 h-5 w-5" fill="currentColor" />
             </span>
           </span>
         </a>
 
-        <div className="flex flex-1 flex-col p-5">
-          <p className="mb-2 text-xs font-medium uppercase tracking-wide text-grey-400">
-            {formatDate(episode.publishedAt, lang)}
-          </p>
-          <h3 className="mb-2 font-display text-lg uppercase leading-snug tracking-wide text-grey-950">
-            <a href={episode.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-red">
-              {episode.title}
+        {/* Content */}
+        <div className="flex flex-1 flex-col p-6">
+          <h3 className="text-clamp-2 font-display text-2xl uppercase leading-[1.1] tracking-wide text-ink">
+            <a href={episode.url} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ruby">
+              {title}
             </a>
           </h3>
-          <p className="text-clamp-2 text-sm leading-relaxed text-grey-600" style={{ whiteSpace: 'pre-line' }}>
+          {guest && (
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-ruby">{guest}</p>
+          )}
+          <p className="mt-3 text-xs font-medium uppercase tracking-[0.12em] text-subtle">
+            {formatDate(episode.publishedAt, lang)}
+          </p>
+          <p className="text-clamp-3 mt-3 text-sm leading-relaxed text-muted" style={{ whiteSpace: 'pre-line' }}>
             {episode.description}
           </p>
 
-          <a
-            href={episode.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 flex w-fit items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-red transition-colors hover:text-red-dim"
-          >
-            {t('episodes_fullEpisode')}
-            <ArrowRight className="h-3.5 w-3.5" />
-          </a>
+          <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-4 pt-6">
+            <a href={episode.url} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+              {t('episodes_watch')}
+              <ArrowRight className="btn-arrow" />
+            </a>
+            <a
+              href={SPOTIFY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-ruby"
+            >
+              <SpotifyIcon className="h-4 w-4" />
+              {t('hero_listenOn')} Spotify
+            </a>
+          </div>
         </div>
       </article>
     </Reveal>

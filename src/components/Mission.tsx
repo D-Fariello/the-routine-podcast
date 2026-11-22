@@ -11,27 +11,27 @@ export function Mission() {
   const { t } = useLanguage();
 
   return (
-    <section id="mission" className="relative border-t border-line py-14 lg:py-20">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-20 lg:px-10">
+    <section id="mission" className="relative border-t border-line py-12 pb-16 lg:py-16 lg:pb-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:px-10">
         <div>
           <Reveal>
             <p className="kicker mb-6">{t('mission_kicker')}</p>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="mb-8 font-display text-3xl uppercase leading-[1.1] text-grey-950 sm:text-4xl lg:text-5xl">
+            <h2 className="mb-8 font-display text-4xl uppercase leading-[1.02] text-ink sm:text-5xl lg:text-[3.25rem]">
               {t('mission_title')}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <p className="mb-10 max-w-xl text-base leading-relaxed text-grey-600 lg:text-lg">{t('mission_body')}</p>
+            <p className="mb-12 max-w-xl text-base leading-relaxed text-muted lg:text-lg">{t('mission_body')}</p>
           </Reveal>
           <Reveal delay={0.15}>
-            <blockquote className="border-l-2 border-red pl-6">
-              <p className="font-display text-xl uppercase leading-snug text-grey-950 sm:text-2xl">
+            <figure className="relative border-l-2 border-ruby pl-8">
+              <blockquote className="font-serif text-3xl font-medium italic leading-[1.2] text-ink sm:text-4xl">
                 “{t('mission_quote')}”
-              </p>
-              <cite className="mt-4 block text-sm not-italic text-grey-400">{t('mission_quoteAttribution')}</cite>
-            </blockquote>
+              </blockquote>
+              <figcaption className="mt-4 text-sm text-subtle">{t('mission_quoteAttribution')}</figcaption>
+            </figure>
           </Reveal>
         </div>
 
@@ -41,31 +41,28 @@ export function Mission() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Dalila, Instagram"
-            className="group relative block aspect-[4/5] w-full overflow-hidden rounded-[32px] border border-line bg-ivory-50 shadow-soft"
+            className="group relative block aspect-[4/5] w-full"
           >
-            <Image
-              src="/dalila.jpg"
-              alt="Dalila, fondatrice et host de The Routine"
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              priority
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-black/10 transition-colors duration-400 group-hover:from-black/80 group-hover:via-black/20" />
-            <div className="grain-overlay !absolute" />
+            <div className="portrait-cut absolute inset-0 overflow-hidden bg-ink">
+              <Image
+                src="/dalila.jpg"
+                alt="Dalila, fondatrice et host de The Routine"
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-105"
+              />
 
-            <span className="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full border border-white/40 bg-white/10 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
-                <Instagram className="h-6 w-6" />
-              </span>
-            </span>
+            </div>
 
-            <div className="absolute inset-x-6 bottom-6 flex items-center justify-between rounded-2xl border border-white/10 bg-black/50 px-5 py-4 backdrop-blur-md">
+            <div className="absolute -bottom-6 left-6 right-0 flex items-center justify-between bg-ruby px-6 py-5 text-paper lg:-left-10 lg:right-10">
               <div>
-                <span className="block font-display text-sm uppercase tracking-wide text-white">Dalila</span>
-                <span className="block text-xs uppercase tracking-[0.2em] text-white/40">Founder &amp; Host</span>
+                <span className="block font-display text-2xl uppercase tracking-wide">Dalila</span>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.2em]">Founder &amp; Host</span>
               </div>
-              <span className="h-2 w-2 rounded-full bg-red" />
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em]">
+                <Instagram className="h-4 w-4" />
+                @imlalifi
+              </span>
             </div>
           </a>
         </Reveal>

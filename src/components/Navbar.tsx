@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { COACHING_URL } from '@/lib/site';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -34,17 +34,18 @@ export function Navbar() {
     <header
       className={[
         'fixed inset-x-0 top-0 z-50 transition-all duration-500',
-        scrolled ? 'bg-ivory/85 backdrop-blur-xl border-b border-line shadow-softer' : 'bg-ivory/50 backdrop-blur-md border-b border-transparent'
+        'bg-paper border-b',
+        scrolled ? 'border-line shadow-softer' : 'border-transparent'
       ].join(' ')}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <a href="#top" className="font-display text-lg tracking-wide">
-          THE <span className="text-red">ROUTINE</span>
+        <a href="#top" className="font-display text-xl tracking-wide text-ink">
+          THE <span className="text-ruby">ROUTINE</span>
         </a>
 
-        <nav className="hidden items-center gap-8 text-sm text-grey-600 lg:flex">
+        <nav className="hidden items-center gap-8 text-sm font-medium text-muted lg:flex">
           {NAV_ITEMS.map((item) => (
-            <a key={item.key} href={item.href} className="transition-colors duration-200 hover:text-grey-950">
+            <a key={item.key} href={item.href} className="transition-colors duration-200 hover:text-ruby">
               {t(item.key)}
             </a>
           ))}
@@ -56,15 +57,16 @@ export function Navbar() {
             href={YOUTUBE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full bg-red px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:bg-red-dim hover:-translate-y-0.5"
+            className="btn btn-primary btn-sm"
           >
             {t('nav_listenNow')}
+            <ArrowRight className="btn-arrow" />
           </a>
         </div>
 
         <button
           type="button"
-          className="flex items-center justify-center text-grey-950 lg:hidden"
+          className="flex items-center justify-center text-ink lg:hidden"
           aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           onClick={() => setMobileOpen((v) => !v)}
         >
@@ -79,7 +81,7 @@ export function Navbar() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden border-t border-line bg-ivory/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-line bg-paper lg:hidden"
           >
             <nav className="flex flex-col gap-1 px-6 py-6">
               {NAV_ITEMS.map((item) => (
@@ -87,20 +89,21 @@ export function Navbar() {
                   key={item.key}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-3 text-base text-grey-700 transition-colors hover:text-grey-950"
+                  className="border-b border-line/70 py-3.5 font-display text-2xl uppercase tracking-wide text-ink transition-colors hover:text-ruby"
                 >
                   {t(item.key)}
                 </a>
               ))}
-              <div className="mt-4 flex items-center justify-between border-t border-line pt-4">
+              <div className="mt-6 flex items-center justify-between">
                 <LanguageSwitcher dark />
                 <a
                   href={YOUTUBE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-full bg-red px-5 py-2.5 text-sm font-semibold text-white"
+                  className="btn btn-primary btn-sm"
                 >
                   {t('nav_listenNow')}
+                  <ArrowRight className="btn-arrow" />
                 </a>
               </div>
             </nav>

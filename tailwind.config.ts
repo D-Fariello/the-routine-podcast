@@ -1,59 +1,40 @@
 import type { Config } from 'tailwindcss';
 
+// Colors and fonts come from the theme tokens in src/app/globals.css (:root).
+const token = (name: string) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 const config: Config = {
-  darkMode: 'class',
   content: ['./src/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        black: '#050505',
+        black: '#000000',
         white: '#FFFFFF',
-        red: {
-          DEFAULT: '#E10600',
-          dim: '#B10500'
-        },
-        ivory: {
-          DEFAULT: '#F8F6F2',
-          50: '#FCFBF9',
-          100: '#F2EEE7',
-          200: '#EAE4D9'
-        },
-        line: '#E7E2DA',
-        grey: {
-          50: '#FCFBF9',
-          100: '#F2EEE7',
-          200: '#DFDFDF',
-          400: '#9B948A',
-          600: '#5F5F5F',
-          700: '#4A453D',
-          900: '#2E2A24',
-          950: '#211E1A'
-        }
+        ruby: token('ruby'),
+        paper: token('paper'),
+        ink: token('ink'),
+        line: token('line'),
+        muted: token('muted'),
+        subtle: token('subtle')
       },
       fontFamily: {
-        display: ['var(--font-display)', 'sans-serif'],
-        sans: ['var(--font-sans)', 'sans-serif']
-      },
-      backgroundImage: {
-        'red-glow': 'radial-gradient(circle, rgba(196,84,52,0.12) 0%, rgba(196,84,52,0.04) 45%, transparent 70%)',
-        'grain': "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")"
+        display: ['var(--font-headline)'],
+        serif: ['var(--font-statement)'],
+        sans: ['var(--font-text)']
       },
       boxShadow: {
-        soft: '0 12px 30px -12px rgba(33,28,22,0.12)',
-        softer: '0 6px 16px -8px rgba(33,28,22,0.08)'
+        soft: '0 18px 40px -18px rgba(37,37,37,0.22)',
+        card: '0 2px 6px rgba(37,37,37,0.06), 0 18px 40px -12px rgba(37,37,37,0.28)',
+        'card-hover': '0 4px 10px rgba(37,37,37,0.08), 0 28px 56px -14px rgba(37,37,37,0.36)',
+        softer: '0 6px 16px -8px rgba(37,37,37,0.1)'
       },
       animation: {
-        float: 'float 6s ease-in-out infinite',
         'pulse-ring': 'pulseRing 2.6s cubic-bezier(.22,.61,.36,1) infinite'
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-16px)' }
-        },
         pulseRing: {
           '0%': { transform: 'scale(0.9)', opacity: '0.8' },
-          '70%': { transform: 'scale(1.4)', opacity: '0' },
+          '70%': { transform: 'scale(1.6)', opacity: '0' },
           '100%': { opacity: '0' }
         }
       }

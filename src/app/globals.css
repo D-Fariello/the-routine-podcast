@@ -2,6 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================================================
+   THEME TOKENS: the single place where brand colors and fonts are defined.
+   Tailwind reads these variables
+   (see tailwind.config.ts), so change a value here and it updates everywhere.
+   Colors are written as "R G B" so Tailwind opacity modifiers work (bg-ruby/20).
+   ========================================================================= */
+:root {
+  /* Brand */
+  --color-ruby: 165 31 43;        /* #A51F2B  rosso rubino: colore identitario, sempre pieno */
+  --color-paper: 248 248 248;     /* #F8F8F8  bianco freddo: sfondo principale */
+  --color-ink: 37 37 37;          /* #252525  nero antracite: testi e titoli */
+  --color-line: 229 229 229;      /* #E5E5E5  grigio chiaro: bordi e separatori */
+
+  /* Neutral greys for secondary text (no warm/beige tints) */
+  --color-muted: 85 85 85;        /* #555555  testo secondario */
+  --color-subtle: 110 110 110;    /* #6E6E6E  date, meta */
+
+  /* Fonts (loaded in src/app/fonts.ts) */
+  --font-headline: var(--font-anton), 'Arial Narrow', sans-serif;
+  --font-statement: var(--font-cormorant), Georgia, serif;
+  --font-text: var(--font-inter), system-ui, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -17,8 +40,8 @@ body {
 }
 
 ::selection {
-  background-color: #e10600;
-  color: #ffffff;
+  background-color: rgb(var(--color-ruby));
+  color: rgb(var(--color-paper));
 }
 
 ::-webkit-scrollbar {
@@ -26,30 +49,61 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f2eee7;
+  background: rgb(var(--color-paper));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d8d2c6;
+  background: rgb(var(--color-line));
   border-radius: 100px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #e10600;
+  background: rgb(var(--color-ruby));
 }
 
 :focus-visible {
-  outline: 2px solid #e10600;
+  outline: 2px solid rgb(var(--color-ruby));
   outline-offset: 3px;
 }
 
 @layer components {
-  .glass {
-    @apply bg-white/60 backdrop-blur-xl border border-line;
+  /* Sopra-titolo: maiuscolo rubino con linea sottile accanto */
+  .kicker {
+    @apply inline-flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-ruby;
+  }
+  .kicker::before {
+    content: '';
+    @apply block h-px w-10 bg-ruby;
   }
 
-  .kicker {
-    @apply font-sans text-xs font-semibold uppercase tracking-[0.2em] text-red;
+  /* Pulsanti a pillola */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-sans text-sm font-semibold uppercase tracking-[0.12em] transition-all duration-300;
+  }
+  .btn-sm {
+    @apply px-5 py-2.5 text-xs;
+  }
+  .btn-primary {
+    @apply bg-ruby text-paper hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-10px_rgb(var(--color-ruby))];
+  }
+  .btn-secondary {
+    @apply border border-ruby text-ruby hover:bg-ruby hover:text-paper;
+  }
+  /* Variants for use on a ruby background */
+  .btn-on-ruby {
+    @apply border border-paper text-paper hover:bg-paper hover:text-ruby;
+  }
+  .kicker-on-ruby {
+    @apply text-paper;
+  }
+  .kicker-on-ruby::before {
+    @apply bg-paper;
+  }
+  .btn .btn-arrow {
+    @apply h-4 w-4 transition-transform duration-300;
+  }
+  .btn:hover .btn-arrow {
+    @apply translate-x-1;
   }
 
   .text-clamp-2 {
@@ -65,14 +119,14 @@ body {
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+  /* Diagonal cut on the photo itself */
+  /* Hero microphone photo: diagonal left edge (matches the mockup) */
+  .mic-cut {
+    clip-path: polygon(45% 0, 100% 0, 100% 100%, 9% 100%);
+  }
+  .portrait-cut {
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%);
+  }
 }
 
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  pointer-events: none;
-  opacity: 0.04;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
