@@ -16,7 +16,7 @@ export function GuestCard({ guest, delay = 0 }: { guest: Guest; delay?: number }
 
   return (
     <Reveal delay={delay} y={32} className="h-full">
-      <article className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper transition-all duration-500 hover:-translate-y-1.5 hover:border-ruby">
+      <article className="group flex h-full flex-col overflow-hidden rounded-md border border-line bg-paper transition-all duration-500 hover:-translate-y-1.5 hover:shadow-soft">
         <a
           href={instagramUrl}
           target="_blank"
@@ -39,17 +39,15 @@ export function GuestCard({ guest, delay = 0 }: { guest: Guest; delay?: number }
           )}
 
           <span className="absolute inset-0 flex items-center justify-center bg-ink/0 opacity-0 transition-all duration-300 group-hover:bg-ink/35 group-hover:opacity-100">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ruby text-paper shadow-lg">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-paper text-ink shadow-lg">
               <Instagram className="h-6 w-6" />
             </span>
           </span>
-          {/* Ruby accent strip */}
-          <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-ruby transition-transform duration-500 group-hover:scale-x-100" />
         </a>
 
         <div className="flex flex-1 flex-col p-5">
           <h3 className="font-display text-xl uppercase leading-snug tracking-wide text-ink">{guest.name}</h3>
-          <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-ruby">{guest.role}</p>
+          <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-ruby">{guest.role}</p>
           <p className="text-clamp-2 mt-3 text-sm leading-relaxed text-muted">{guest.bio}</p>
 
           <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm mt-5 w-fit">

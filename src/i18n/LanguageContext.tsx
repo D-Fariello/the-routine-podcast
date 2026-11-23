@@ -34,6 +34,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     document.documentElement.lang = lang;
+    // Title/description translations belong to the home page only;
+    // other pages keep their own metadata.
+    if (window.location.pathname !== '/') return;
     const dict = translations[lang];
     document.title = dict.meta_title;
     document

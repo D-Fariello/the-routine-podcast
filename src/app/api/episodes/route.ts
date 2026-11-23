@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { Episode, EpisodesResponse } from '@/lib/types';
+import { EPISODE_ARCHIVE } from '@/lib/episodeArchive';
 
 // Resolved once from the @TheRoutinePodcast handle (channels.list?forHandle=...)
 // and stable for the life of the channel, so it's kept as a constant instead
@@ -20,14 +21,18 @@ const ONE_HOUR = 3600;
 const TARGET_EPISODE_COUNT = 24;
 const MAX_PAGES = 10;
 // The no-API-key scrape fetches each candidate's own watch page to get its
-// real description (needed for guest extraction) — capped to keep the
-// burst of requests per cache refresh (once/hour) reasonable.
-const SCRAPE_DESCRIPTION_LIMIT = 15;
+// real description (needed for guest extraction) and its exact publish date
+// (the playlist page has no dates) — capped to keep the burst of requests
+// per cache refresh (once/hour) reasonable.
+const SCRAPE_DESCRIPTION_LIMIT = TARGET_EPISODE_COUNT;
 
 const BROWSER_HEADERS = {
   'User-Agent':
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
-  Cookie: 'CONSENT=YES+1'
+  Cookie: 'CONSENT=YES+1; SOCS=CAI',
+  // Without this, YouTube auto-translates titles to the server's locale
+  // (e.g. English on Netlify); the episodes are published in French.
+  'Accept-Language': 'fr-FR,fr;q=0.9'
 };
 
 function isShortUrl(url: string): boolean {
@@ -66,8 +71,19 @@ export async function GET() {
     }
   }
 
+  data = { ...data, episodes: data.episodes.map(withArchivedDate) };
   cache = { data, expiresAt: Date.now() + ONE_HOUR * 1000 };
   return jsonResponse(data);
+}
+
+/** Exact date from the archive when the live source only had an approximate one. */
+function withArchivedDate(episode: Episode): Episode {
+  const known = EPISODE_ARCHIVE[episode.id];
+  if (!known || episode.dateIsApproximate === false) return episode;
+  if (episode.dateIsApproximate || !episode.publishedAt) {
+    return { ...episode, publishedAt: known.publishedAt, dateIsApproximate: false };
+  }
+  return episode;
 }
 
 function jsonResponse(data: EpisodesResponse) {
@@ -239,7 +255,12 @@ async function fetchFromPlaylistScrape(): Promise<Episode[]> {
   const rest = selected.slice(SCRAPE_DESCRIPTION_LIMIT);
 
   const enriched = await Promise.all(
-    toEnrich.map(async (c) => ({ ...c, description: await fetchVideoDescription(c.id) }))
+    toEnrich.map(async (c) => {
+      const details = await fetchVideoDetails(c.id);
+      return details.publishedAt
+        ? { ...c, description: details.description, publishedAt: details.publishedAt, dateIsApproximate: false }
+        : { ...c, description: details.description };
+    })
   );
 
   return [...enriched, ...rest.map((c) => ({ ...c, description: '' }))].map((c) => ({
@@ -383,19 +404,33 @@ function parseRelativeTime(text: string): string | null {
   return new Date(ms).toISOString();
 }
 
-async function fetchVideoDescription(videoId: string): Promise<string> {
+/** Reads a video's own watch page for its full description and exact publish date. */
+async function fetchVideoDetails(videoId: string): Promise<{ description: string; publishedAt: string | null }> {
   try {
     const res = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
       headers: BROWSER_HEADERS,
       next: { revalidate: ONE_HOUR }
     });
-    if (!res.ok) return '';
+    if (!res.ok) return { description: '', publishedAt: null };
     const html = await res.text();
-    const match = html.match(/"shortDescription":"((?:\\.|[^"\\])*)"/);
-    if (!match) return '';
-    return JSON.parse(`"${match[1]}"`);
+
+    let description = '';
+    const descMatch = html.match(/"shortDescription":"((?:\\.|[^"\\])*)"/);
+    if (descMatch) {
+      try {
+        description = JSON.parse(`"${descMatch[1]}"`);
+      } catch {
+        /* keep empty description */
+      }
+    }
+
+    const dateMatch = html.match(/"publishDate":"([^"]+)"/) ?? html.match(/"uploadDate":"([^"]+)"/);
+    const parsed = dateMatch ? new Date(dateMatch[1]) : null;
+    const publishedAt = parsed && !isNaN(parsed.getTime()) ? parsed.toISOString() : null;
+
+    return { description, publishedAt };
   } catch {
-    return '';
+    return { description: '', publishedAt: null };
   }
 }
 

@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: '/' },
   openGraph: {
+    url: SITE_URL,
     title: 'The Routine',
     description: DESCRIPTION,
     type: 'website',

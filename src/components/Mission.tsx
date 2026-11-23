@@ -26,7 +26,7 @@ export function Mission() {
             <p className="mb-12 max-w-xl text-base leading-relaxed text-muted lg:text-lg">{t('mission_body')}</p>
           </Reveal>
           <Reveal delay={0.15}>
-            <figure className="relative border-l-2 border-ruby pl-8">
+            <figure className="relative border-l-2 border-ink pl-8">
               <blockquote className="font-serif text-3xl font-medium italic leading-[1.2] text-ink sm:text-4xl">
                 “{t('mission_quote')}”
               </blockquote>
@@ -54,12 +54,12 @@ export function Mission() {
 
             </div>
 
-            <div className="absolute -bottom-6 left-6 right-0 flex items-center justify-between bg-ruby px-6 py-5 text-paper lg:-left-10 lg:right-10">
+            <div className="absolute -bottom-6 left-6 right-0 flex items-center justify-between bg-ink px-6 py-5 text-paper lg:-left-10 lg:right-10">
               <div>
                 <span className="block font-display text-2xl uppercase tracking-wide">Dalila</span>
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.2em]">Founder &amp; Host</span>
+                <span className="block text-[11px] font-semibold uppercase tracking-[0.1em]">Founder &amp; Host</span>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.15em]">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.1em]">
                 <Instagram className="h-4 w-4" />
                 @imlalifi
               </span>

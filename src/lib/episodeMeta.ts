@@ -1,4 +1,5 @@
 import { GUESTS } from './guests';
+import { EPISODE_ARCHIVE } from './episodeArchive';
 import type { Episode } from './types';
 
 const normalize = (s: string) =>
@@ -22,5 +23,5 @@ export function episodeMeta(episode: Episode): { title: string; guest: string | 
   const known = GUESTS.find(
     (g) => haystack.includes(normalize(g.name)) || haystack.includes(`@${g.handle.toLowerCase()}`)
   );
-  return { title: episode.title.trim(), guest: known?.name ?? null };
+  return { title: episode.title.trim(), guest: known?.name ?? EPISODE_ARCHIVE[episode.id]?.guest ?? null };
 }

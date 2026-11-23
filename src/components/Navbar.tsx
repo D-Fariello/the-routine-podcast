@@ -1,19 +1,22 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { COACHING_URL } from '@/lib/site';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
-const YOUTUBE_URL = 'https://www.youtube.com/@TheRoutinePodcast';
+import { YOUTUBE_URL } from '@/lib/links';
 
+// Absolute anchors ("/#...") so the menu also works from other pages.
 const NAV_ITEMS = [
-  { key: 'nav_home', href: '#top' },
-  { key: 'nav_episodes', href: '#episodes' },
-  { key: 'nav_guests', href: '#guests' },
-  { key: 'nav_about', href: '#mission' },
+  { key: 'nav_home', href: '/#top' },
+  { key: 'nav_episodes', href: '/#episodes' },
+  { key: 'nav_guests', href: '/#guests' },
+  { key: 'nav_about', href: '/#mission' },
+  { key: 'nav_partners', href: '/partenariats' },
   { key: 'nav_contact', href: '#footer' },
   { key: 'nav_coaching', href: COACHING_URL }
 ] as const;
@@ -39,11 +42,11 @@ export function Navbar() {
       ].join(' ')}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
-        <a href="#top" className="font-display text-xl tracking-wide text-ink">
+        <Link href="/" className="font-display text-xl tracking-wide text-ink">
           THE <span className="text-ruby">ROUTINE</span>
-        </a>
+        </Link>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium text-muted lg:flex">
+        <nav className="hidden items-center gap-6 text-sm font-medium text-muted xl:gap-8 lg:flex">
           {NAV_ITEMS.map((item) => (
             <a key={item.key} href={item.href} className="transition-colors duration-200 hover:text-ruby">
               {t(item.key)}

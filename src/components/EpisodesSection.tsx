@@ -6,6 +6,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { Reveal } from './Reveal';
 import { EpisodeCard } from './EpisodeCard';
 import { ArrowRight } from 'lucide-react';
+import { AccentLast } from './Accent';
 
 const YOUTUBE_URL = 'https://www.youtube.com/@TheRoutinePodcast';
 import type { Episode } from '@/lib/types';
@@ -53,22 +54,20 @@ export function EpisodesSection() {
 
   return (
     <section id="episodes" className="relative py-12 lg:py-16">
-      {/* Ruby band behind the header and the top half of the cards */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[25rem] bg-ruby lg:h-[24rem]" />
-      <div className="relative mx-auto max-w-7xl px-6 text-paper lg:px-10">
+      <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
         <Reveal>
-          <p className="kicker kicker-on-ruby mb-5">{t('episodes_kicker')}</p>
+          <p className="kicker mb-5">{t('episodes_kicker')}</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-paper/30 pb-6">
-            <h2 className="font-display text-5xl uppercase leading-[0.95] text-paper sm:text-6xl lg:text-7xl">
-              {t('episodes_latest')}
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-line pb-6">
+            <h2 className="font-display text-5xl uppercase leading-[0.95] text-ink sm:text-6xl lg:text-7xl">
+              <AccentLast text={t('episodes_latest')} />
             </h2>
             <a
               href={YOUTUBE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 border-b border-paper pb-1 text-sm font-semibold uppercase tracking-[0.15em] text-paper"
+              className="group inline-flex items-center gap-2 border-b border-ruby pb-1 text-sm font-semibold uppercase tracking-[0.1em] text-ruby"
             >
               {t('episodes_viewAll')}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -79,7 +78,7 @@ export function EpisodesSection() {
         {status === 'loading' && (
           <div className="grid grid-cols-1 gap-6 lg:gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
-              <div key={i} className="overflow-hidden rounded-xl bg-paper">
+              <div key={i} className="overflow-hidden rounded-xl bg-paper shadow-card">
                 <div className="aspect-video animate-pulse bg-line" />
                 <div className="h-56" />
               </div>
@@ -87,7 +86,7 @@ export function EpisodesSection() {
           </div>
         )}
 
-        {status === 'error' && <p className="text-paper">{t('episodes_error')}</p>}
+        {status === 'error' && <p className="text-muted">{t('episodes_error')}</p>}
 
         {status === 'ready' && (
           <>

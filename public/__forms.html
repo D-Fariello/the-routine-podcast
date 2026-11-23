@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!-- Netlify Forms detection only: the real forms are rendered by React. -->
+    <form name="brands" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="brands" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="company" />
+      <input type="email" name="email" />
+      <input name="website" />
+      <select name="format">
+        <option value="sponsored-episode">sponsored-episode</option>
+        <option value="mention">mention</option>
+        <option value="social">social</option>
+        <option value="other">other</option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
+
+    <form name="guest" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="guest" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input type="email" name="email" />
+      <input name="social" />
+      <input name="activity" />
+      <textarea name="story"></textarea>
+    </form>
+  </body>
+</html>

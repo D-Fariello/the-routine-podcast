@@ -1,18 +1,11 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowRight, Play, Youtube } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { Reveal } from './Reveal';
-import { SpotifyIcon, ApplePodcastsIcon } from './BrandIcons';
-
-const YOUTUBE_URL = 'https://www.youtube.com/@TheRoutinePodcast';
-
-const PLATFORMS = [
-  { key: 'spotify', label: 'Spotify', Icon: SpotifyIcon, href: 'https://open.spotify.com/show/6QOM8tcviz4zyqITwOarqo?si=vq6QR8ThSfO99EXFe8tlaA' },
-  { key: 'apple', label: 'Apple Podcasts', Icon: ApplePodcastsIcon, href: 'https://podcasts.apple.com/us/podcast/the-routine-podcast/id1869926993' },
-  { key: 'youtube', label: 'YouTube', Icon: Youtube, href: YOUTUBE_URL }
-] as const;
+import { PlatformLinks } from './PlatformLinks';
+import { YOUTUBE_URL } from '@/lib/links';
 
 const HEADLINE = 'block text-[19vw] sm:text-8xl lg:text-[6.5rem] xl:text-[7.5rem]';
 
@@ -76,22 +69,9 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.55}>
-            <div className="mt-10 flex items-center gap-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">{t('hero_listenOn')}</p>
-              <div className="flex items-center gap-3">
-                {PLATFORMS.map(({ key, label, Icon, href }) => (
-                  <a
-                    key={key}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ruby hover:bg-ruby hover:text-paper"
-                  >
-                    <Icon className="h-[18px] w-[18px]" />
-                  </a>
-                ))}
-              </div>
+            <div className="mt-10 flex flex-col gap-3">
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{t('hero_listenOn')}</p>
+              <PlatformLinks />
             </div>
           </Reveal>
         </div>

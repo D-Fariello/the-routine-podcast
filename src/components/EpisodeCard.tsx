@@ -15,6 +15,8 @@ export function EpisodeCard({ episode, delay = 0 }: { episode: Episode; delay?: 
   const { t, lang } = useLanguage();
   const duration = formatDuration(episode.durationSeconds);
   const { title, guest } = episodeMeta(episode);
+  const altTitle = title.replace(/^[\s"“”«»]+|[\s"“”«»]+$/g, '').replace(/\s+/g, ' ');
+  const thumbAlt = `${t('episodes_thumbAlt').replace('{title}', altTitle)}${guest ? ` ${t('episodes_with')} ${guest}` : ''}`;
 
   return (
     <Reveal delay={delay} y={32} className="h-full">
@@ -29,7 +31,7 @@ export function EpisodeCard({ episode, delay = 0 }: { episode: Episode; delay?: 
         >
           <Image
             src={episode.thumbnail}
-            alt=""
+            alt={thumbAlt}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -54,7 +56,7 @@ export function EpisodeCard({ episode, delay = 0 }: { episode: Episode; delay?: 
             </a>
           </h3>
           {guest && (
-            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.18em] text-ruby">{guest}</p>
+            <p className="mt-2 text-xs font-semibold uppercase tracking-[0.1em] text-ruby">{guest}</p>
           )}
           <p className="mt-3 text-xs font-medium uppercase tracking-[0.12em] text-subtle">
             {formatDate(episode.publishedAt, lang)}
@@ -72,7 +74,7 @@ export function EpisodeCard({ episode, delay = 0 }: { episode: Episode; delay?: 
               href={SPOTIFY_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-ink transition-colors hover:text-ruby"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-ink transition-colors hover:text-ruby"
             >
               <SpotifyIcon className="h-4 w-4" />
               {t('hero_listenOn')} Spotify

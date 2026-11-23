@@ -5,13 +5,19 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { COACHING_URL } from '@/lib/site';
 import { SpotifyIcon, TikTokIcon } from './BrandIcons';
 
-const YOUTUBE_URL = 'https://www.youtube.com/@TheRoutinePodcast';
+import { INSTAGRAM_URL, SPOTIFY_URL, TIKTOK_URL, YOUTUBE_URL } from '@/lib/links';
 
 const SOCIALS = [
   { key: 'youtube', label: 'YouTube', Icon: Youtube, href: YOUTUBE_URL },
-  { key: 'instagram', label: 'Instagram', Icon: Instagram, href: 'https://www.instagram.com/the.routineofficial' },
-  { key: 'tiktok', label: 'TikTok', Icon: TikTokIcon, href: 'https://www.tiktok.com/@the.routineofficial' },
-  { key: 'spotify', label: 'Spotify', Icon: SpotifyIcon, href: 'https://open.spotify.com/show/6QOM8tcviz4zyqITwOarqo?si=vq6QR8ThSfO99EXFe8tlaA' }
+  { key: 'instagram', label: 'Instagram', Icon: Instagram, href: INSTAGRAM_URL },
+  { key: 'tiktok', label: 'TikTok', Icon: TikTokIcon, href: TIKTOK_URL },
+  { key: 'spotify', label: 'Spotify', Icon: SpotifyIcon, href: SPOTIFY_URL }
+] as const;
+
+const FOOTER_LINKS = [
+  { key: 'nav_partners', href: '/partenariats' },
+  { key: 'nav_becomeGuest', href: '/#devenir-invite' },
+  { key: 'nav_coaching', href: COACHING_URL }
 ] as const;
 
 export function Footer() {
@@ -36,7 +42,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ruby hover:bg-ruby hover:text-paper"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink transition-all duration-300 hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-paper"
               >
                 <Icon className="h-[18px] w-[18px]" />
               </a>
@@ -48,10 +54,12 @@ export function Footer() {
           <p className="text-xs text-muted">
             &copy; {new Date().getFullYear()} The Routine. {t('footer_rights')}
           </p>
-          <nav className="text-sm font-medium text-muted">
-            <a href={COACHING_URL} className="transition-colors duration-200 hover:text-ruby">
-              {t('nav_coaching')}
-            </a>
+          <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-muted">
+            {FOOTER_LINKS.map((l) => (
+              <a key={l.key} href={l.href} className="transition-colors duration-200 hover:text-ink">
+                {t(l.key)}
+              </a>
+            ))}
           </nav>
         </div>
       </div>

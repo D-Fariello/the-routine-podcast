@@ -40,7 +40,7 @@ body {
 }
 
 ::selection {
-  background-color: rgb(var(--color-ruby));
+  background-color: rgb(var(--color-ink));
   color: rgb(var(--color-paper));
 }
 
@@ -58,7 +58,7 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgb(var(--color-ruby));
+  background: rgb(var(--color-subtle));
 }
 
 :focus-visible {
@@ -69,11 +69,11 @@ body {
 @layer components {
   /* Sopra-titolo: maiuscolo rubino con linea sottile accanto */
   .kicker {
-    @apply inline-flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.25em] text-ruby;
+    @apply inline-flex items-center gap-3 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ruby;
   }
   .kicker::before {
     content: '';
-    @apply block h-px w-10 bg-ruby;
+    @apply block h-px w-8 bg-ink/40;
   }
 
   /* Pulsanti a pillola */
@@ -88,16 +88,6 @@ body {
   }
   .btn-secondary {
     @apply border border-ruby text-ruby hover:bg-ruby hover:text-paper;
-  }
-  /* Variants for use on a ruby background */
-  .btn-on-ruby {
-    @apply border border-paper text-paper hover:bg-paper hover:text-ruby;
-  }
-  .kicker-on-ruby {
-    @apply text-paper;
-  }
-  .kicker-on-ruby::before {
-    @apply bg-paper;
   }
   .btn .btn-arrow {
     @apply h-4 w-4 transition-transform duration-300;
