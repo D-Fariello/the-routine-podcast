@@ -29,3 +29,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+
+# Cloudflare Pages build secrets/keys
+.env.cloudflare
+
+# Wrangler local state
+.wrangler
+.cloudflare-build-api

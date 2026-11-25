@@ -3,7 +3,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { submitNetlifyForm, type FormName } from '@/lib/forms';
+import { submitForm, type FormName } from '@/lib/forms';
 
 const INPUT =
   'w-full rounded-lg border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-subtle transition-colors focus:border-ink focus:outline-none focus-visible:outline-none';
@@ -63,7 +63,7 @@ export function NetlifyForm({
     e.preventDefault();
     setStatus('sending');
     try {
-      await submitNetlifyForm(name, e.currentTarget);
+      await submitForm(name, e.currentTarget);
       setStatus('success');
     } catch {
       setStatus('error');
