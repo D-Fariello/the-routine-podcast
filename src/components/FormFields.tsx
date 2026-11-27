@@ -46,8 +46,8 @@ export function Field({
   );
 }
 
-/** Form wrapper: Netlify submission, honeypot, sending / success / error states. */
-export function NetlifyForm({
+/** Form wrapper: Web3Forms submission, honeypot, sending / success / error states. */
+export function ContactForm({
   name,
   submitLabel,
   children

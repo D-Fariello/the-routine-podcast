@@ -1,7 +1,6 @@
 /**
- * Cloudflare Pages Function serving GET /api/episodes for the static-export
- * build (see scripts/build-cloudflare.sh). Same logic as the Next.js route in
- * src/app/api/episodes/route.ts, which is what runs on Netlify.
+ * Cloudflare Pages Function serving GET /api/episodes, the only dynamic
+ * endpoint of the otherwise static site.
  *
  * Set YOUTUBE_API_KEY in the Pages project's settings to use the YouTube
  * Data API; without it the playlist scrape / RSS fallbacks are used.

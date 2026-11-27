@@ -1,6 +1,3 @@
-# Local Netlify folder
-.netlify
-
 # dependencies
 node_modules
 
@@ -30,9 +27,5 @@ yarn-error.log*
 next-env.d.ts
 
 
-# Cloudflare Pages build secrets/keys
-.env.cloudflare
-
 # Wrangler local state
 .wrangler
-.cloudflare-build-api

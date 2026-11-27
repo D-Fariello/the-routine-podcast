@@ -1,12 +1,8 @@
 /**
- * Form submission.
- *
- * - Cloudflare build (NEXT_PUBLIC_WEB3FORMS_KEY set): submissions go to
- *   Web3Forms, which emails them to the address the access key was created
- *   for. The key is public by design (Web3Forms is meant for client-side use).
- * - Netlify build (no key): Netlify Forms. The forms are declared in
- *   public/__forms.html so Netlify detects them at deploy time; the React
- *   forms post URL-encoded data to that static file.
+ * Form submission via Web3Forms, which emails each submission to the
+ * address the access key was created for. The key is public by design
+ * (Web3Forms is meant for client-side use); it is read at build time from
+ * NEXT_PUBLIC_WEB3FORMS_KEY in .env.production.local (gitignored).
  */
 export type FormName = 'brands' | 'guest';
 
@@ -18,18 +14,15 @@ const EMAIL_SUBJECTS: Record<FormName, string> = {
 };
 
 export async function submitForm(formName: FormName, form: HTMLFormElement): Promise<void> {
-  if (WEB3FORMS_KEY) return submitWeb3Form(WEB3FORMS_KEY, formName, form);
-  return submitNetlifyForm(formName, form);
-}
+  if (!WEB3FORMS_KEY) throw new Error('NEXT_PUBLIC_WEB3FORMS_KEY is not set');
 
-async function submitWeb3Form(accessKey: string, formName: FormName, form: HTMLFormElement): Promise<void> {
   const data = new FormData(form);
-  // Honeypot filled in: silently pretend success, as Netlify Forms does.
+  // Honeypot filled in: silently pretend success so bots get no signal.
   if (String(data.get('bot-field') ?? '')) return;
   data.delete('bot-field');
 
   const payload: Record<string, string> = {
-    access_key: accessKey,
+    access_key: WEB3FORMS_KEY,
     subject: EMAIL_SUBJECTS[formName],
     from_name: 'The Routine Podcast',
     form: formName
@@ -47,18 +40,4 @@ async function submitWeb3Form(accessKey: string, formName: FormName, form: HTMLF
   });
   const json = await res.json().catch(() => null);
   if (!res.ok || !json?.success) throw new Error(`Form submission failed: ${res.status}`);
-}
-
-async function submitNetlifyForm(formName: FormName, form: HTMLFormElement): Promise<void> {
-  const data = new FormData(form);
-  data.set('form-name', formName);
-  const body = new URLSearchParams();
-  data.forEach((value, key) => body.append(key, String(value)));
-
-  const res = await fetch('/__forms.html', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: body.toString()
-  });
-  if (!res.ok) throw new Error(`Form submission failed: ${res.status}`);
 }

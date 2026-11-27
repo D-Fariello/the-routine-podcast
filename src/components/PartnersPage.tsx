@@ -5,7 +5,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import type { TranslationKey } from '@/i18n/translations';
 import { Reveal } from './Reveal';
 import { AccentLast } from './Accent';
-import { Field, NetlifyForm } from './FormFields';
+import { Field, ContactForm } from './FormFields';
 
 /* ---------------------------------------------------------------------------
    AUDIENCE NUMBERS: replace each "[XX]" placeholder with the real value.
@@ -141,7 +141,7 @@ export function PartnersPage() {
           </div>
 
           <Reveal delay={0.1} className="lg:col-span-7">
-            <NetlifyForm name="brands" submitLabel={t('pt_submit')}>
+            <ContactForm name="brands" submitLabel={t('pt_submit')}>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label={t('form_name')} name="name" required autoComplete="name" />
                 <Field label={t('pt_field_company')} name="company" required autoComplete="organization" />
@@ -160,7 +160,7 @@ export function PartnersPage() {
                 <option value="other">{t('pt_field_formatOther')}</option>
               </Field>
               <Field label={t('form_message')} name="message" multiline required />
-            </NetlifyForm>
+            </ContactForm>
           </Reveal>
         </div>
       </section>

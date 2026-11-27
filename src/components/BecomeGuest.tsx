@@ -3,7 +3,7 @@
 import { useLanguage } from '@/i18n/LanguageContext';
 import { Reveal } from './Reveal';
 import { AccentLast } from './Accent';
-import { Field, NetlifyForm } from './FormFields';
+import { Field, ContactForm } from './FormFields';
 
 const ACTIVITIES = [
   'gf_act_athlete',
@@ -37,7 +37,7 @@ export function BecomeGuest() {
         </div>
 
         <Reveal delay={0.1} className="lg:col-span-7">
-          <NetlifyForm name="guest" submitLabel={t('gf_submit')}>
+          <ContactForm name="guest" submitLabel={t('gf_submit')}>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label={t('form_name')} name="name" required autoComplete="name" />
               <Field label={t('form_email')} name="email" type="email" required autoComplete="email" />
@@ -52,7 +52,7 @@ export function BecomeGuest() {
               </Field>
             </div>
             <Field label={t('gf_field_story')} name="story" multiline required />
-          </NetlifyForm>
+          </ContactForm>
         </Reveal>
       </div>
     </section>

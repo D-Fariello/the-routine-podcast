@@ -1,12 +1,10 @@
 /**
- * Episode loading shared by the Next.js API route (Netlify) and the
- * Cloudflare Pages Function (functions/api/episodes.ts). Uses only web
- * standard APIs (fetch, URL) so it runs in both runtimes. Imports are
- * relative so Wrangler can bundle it without the "@/" path alias.
+ * Episode loading for the Cloudflare Pages Function at /api/episodes
+ * (functions/api/episodes.ts). Uses only web-standard APIs (fetch, URL).
+ * Imports are relative so Wrangler can bundle it without the "@/" alias.
  */
 import type { Episode, EpisodesResponse } from './types';
 import { EPISODE_ARCHIVE } from './episodeArchive';
-
 
 // Resolved once from the @TheRoutinePodcast handle (channels.list?forHandle=...)
 // and stable for the life of the channel, so it's kept as a constant instead
@@ -38,14 +36,13 @@ const BROWSER_HEADERS = {
     'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36',
   Cookie: 'CONSENT=YES+1; SOCS=CAI',
   // Without this, YouTube auto-translates titles to the server's locale
-  // (e.g. English on Netlify); the episodes are published in French.
+  // (e.g. English on Cloudflare); the episodes are published in French.
   'Accept-Language': 'fr-FR,fr;q=0.9'
 };
 
 function isShortUrl(url: string): boolean {
   return /\/shorts\//.test(url);
 }
-
 
 /**
  * Tries the YouTube Data API (if a key is given), then the uploads-playlist
@@ -95,7 +92,7 @@ interface PlaylistItem {
 
 async function fetchFromDataApi(apiKey: string): Promise<Episode[]> {
   const channelUrl = `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${apiKey}`;
-  const channelRes = await fetch(channelUrl, { next: { revalidate: ONE_HOUR } });
+  const channelRes = await fetch(channelUrl);
   if (!channelRes.ok) throw new Error(`channels.list failed: ${channelRes.status}`);
   const channelJson = await channelRes.json();
   const uploadsPlaylistId = channelJson.items?.[0]?.contentDetails?.relatedPlaylists?.uploads;
@@ -114,7 +111,7 @@ async function fetchFromDataApi(apiKey: string): Promise<Episode[]> {
     playlistUrl.searchParams.set('key', apiKey);
     if (pageToken) playlistUrl.searchParams.set('pageToken', pageToken);
 
-    const playlistRes = await fetch(playlistUrl.toString(), { next: { revalidate: ONE_HOUR } });
+    const playlistRes = await fetch(playlistUrl.toString());
     if (!playlistRes.ok) throw new Error(`playlistItems.list failed: ${playlistRes.status}`);
     const playlistJson = await playlistRes.json();
     pagesScanned++;
@@ -142,7 +139,7 @@ async function fetchFromDataApi(apiKey: string): Promise<Episode[]> {
       sawAnyItems = true;
       const ids = items.map((i) => i.videoId).join(',');
       const videosUrl = `https://www.googleapis.com/youtube/v3/videos?part=contentDetails,statistics&id=${ids}&key=${apiKey}`;
-      const videosRes = await fetch(videosUrl, { next: { revalidate: ONE_HOUR } });
+      const videosRes = await fetch(videosUrl);
       if (!videosRes.ok) throw new Error(`videos.list failed: ${videosRes.status}`);
       const videosJson = await videosRes.json();
 
@@ -220,7 +217,7 @@ interface ScrapedCandidate {
 
 async function fetchFromPlaylistScrape(): Promise<Episode[]> {
   const url = `https://www.youtube.com/playlist?list=${UPLOADS_PLAYLIST_ID}`;
-  const res = await fetch(url, { headers: BROWSER_HEADERS, next: { revalidate: ONE_HOUR } });
+  const res = await fetch(url, { headers: BROWSER_HEADERS });
   if (!res.ok) throw new Error(`uploads playlist page request failed: ${res.status}`);
   const html = await res.text();
 
@@ -397,8 +394,7 @@ function parseRelativeTime(text: string): string | null {
 async function fetchVideoDetails(videoId: string): Promise<{ description: string; publishedAt: string | null }> {
   try {
     const res = await fetch(`https://www.youtube.com/watch?v=${videoId}`, {
-      headers: BROWSER_HEADERS,
-      next: { revalidate: ONE_HOUR }
+      headers: BROWSER_HEADERS
     });
     if (!res.ok) return { description: '', publishedAt: null };
     const html = await res.text();
@@ -430,8 +426,7 @@ async function fetchVideoDetails(videoId: string): Promise<{ description: string
 
 async function fetchFromRss(): Promise<Episode[]> {
   const res = await fetch(RSS_URL, {
-    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheRoutinePodcastSite/1.0)' },
-    next: { revalidate: ONE_HOUR }
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; TheRoutinePodcastSite/1.0)' }
   });
   if (!res.ok) throw new Error(`RSS feed request failed: ${res.status}`);
   const xml = await res.text();
