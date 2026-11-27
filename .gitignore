@@ -29,3 +29,6 @@ next-env.d.ts
 
 # Wrangler local state
 .wrangler
+
+# Leftover local Netlify build output (site no longer on Netlify)
+.netlify
